@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>舞蝋 -MyRoad- 公式サイト</title>
-<meta name="description" content="舞蝋（MyRoad）は、名古屋で生まれた和風フラッグパフォーマンス集団です。大旗・和装・語り・音楽で、文化に出会う瞬間をつくります。">
+<title>舞蝋-MyRoad- 公式サイト</title>
+<meta name="description" content="舞蝋-MyRoad-は、名古屋で生まれた和風フラッグパフォーマンス集団です。大旗・和装・語り・音楽で、文化に出会う瞬間をつくります。">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="舞蝋 -MyRoad-">
-<meta property="og:title" content="舞蝋 -MyRoad- 公式サイト">
-<meta property="og:description" content="舞蝋（MyRoad）は、名古屋で生まれた和風フラッグパフォーマンス集団です。大旗・和装・語り・音楽で、文化に出会う瞬間をつくります。">
+<meta property="og:site_name" content="舞蝋-MyRoad-">
+<meta property="og:title" content="舞蝋-MyRoad- 公式サイト">
+<meta property="og:description" content="舞蝋-MyRoad-は、名古屋で生まれた和風フラッグパフォーマンス集団です。大旗・和装・語り・音楽で、文化に出会う瞬間をつくります。">
 <meta property="og:url" content="https://myroad-jp.github.io/">
 <meta property="og:image" content="https://myroad-jp.github.io/img/ogp.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,8 +21,8 @@
 <link rel="canonical" href="https://myroad-jp.github.io/">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebSite","name":"舞蝋 -MyRoad-","alternateName":["舞蝋","MyRoad"],"url":"https://myroad-jp.github.io/","inLanguage":"ja"},
-{"@type":"PerformingGroup","name":"舞蝋","alternateName":["舞蝋 -MyRoad-","MyRoad"],"url":"https://myroad-jp.github.io/","logo":"https://myroad-jp.github.io/img/crest.jpg","image":"https://myroad-jp.github.io/img/ogp.jpg","description":"名古屋で生まれた和風フラッグパフォーマンス集団。大旗・和装・語り・オリジナル楽曲で、文化に出会う瞬間をつくります。","email":"susabeeofficial0101@gmail.com","foundingLocation":{"@type":"Place","name":"愛知県名古屋市"}}
+{"@type":"WebSite","name":"舞蝋-MyRoad-","alternateName":["舞蝋","MyRoad","舞蝋 -MyRoad-"],"url":"https://myroad-jp.github.io/","inLanguage":"ja"},
+{"@type":"PerformingGroup","name":"舞蝋-MyRoad-","alternateName":["舞蝋","MyRoad","舞蝋 -MyRoad-"],"url":"https://myroad-jp.github.io/","logo":"https://myroad-jp.github.io/img/crest.jpg","image":"https://myroad-jp.github.io/img/ogp.jpg","description":"名古屋で生まれた和風フラッグパフォーマンス集団。大旗・和装・語り・オリジナル楽曲で、文化に出会う瞬間をつくります。","email":"susabeeofficial0101@gmail.com","foundingLocation":{"@type":"Place","name":"愛知県名古屋市"}}
 ]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -133,6 +133,12 @@ p{ margin:0; text-wrap:pretty; }
 .menu.is-open .menu-list li{ opacity:1; translate:0 0; transition-delay:calc(var(--i) * 45ms + 60ms); }
 .menu-list a{ display:inline-grid; gap:4px; padding:6px 0; color:#f2f0ec; text-decoration:none; }
 .menu-ja{ font-family:var(--f-brush); font-size:clamp(38px,9.4vw,66px); line-height:1.1; }
+.menu-ja.is-long{ white-space:nowrap; font-size:min(clamp(38px,9.4vw,66px), calc((100vw - 48px) / 9.4)); }
+@media (max-width:599px){
+  .menu-ja, .menu-ja.is-long{ font-size:28px; }
+  .menu-en{ font-size:11px; }
+  .menu-list{ gap:clamp(2px,1vh,8px); }
+}
 .menu-en{ font-family:var(--f-body); font-weight:700; font-size:12px; letter-spacing:.24em; color:#a9a59f; }
 .menu-list a:hover .menu-en{ color:var(--shu-l); }
 .menu-list a[aria-current="page"] .menu-ja::after{ content:""; display:inline-block; width:12px; height:12px; margin-left:16px; vertical-align:middle; background:var(--shu); rotate:45deg; }
@@ -426,7 +432,7 @@ html.peek-open, html.peek-open body{ overflow:hidden; }
 <header class="nav">
   <a class="nav-brand" href="#top" aria-label="舞蝋-MyRoad- トップへ"><img src="img/crest.jpg" alt=""><span>舞蝋-MyRoad-</span></a>
   <ul class="nav-links">
-    <li><a href="#about">舞蝋とは</a></li>
+    <li><a href="#about"><span class="nw">舞蝋-MyRoad-とは</span></a></li>
     <li><a href="#members">メンバー</a></li>
     <li><a href="#projects">プロジェクト</a></li>
     <li><a href="#perform">出演に<wbr>ついて</a></li>
@@ -460,7 +466,7 @@ html.peek-open, html.peek-open body{ overflow:hidden; }
   </div>
   <ul class="menu-list">
     <li style="--i:0"><a href="#top" data-page="top"><span class="menu-ja">トップ</span><span class="menu-en">TOP</span></a></li>
-    <li style="--i:1"><a href="#about"><span class="menu-ja">舞蝋とは</span><span class="menu-en">ABOUT</span></a></li>
+    <li style="--i:1"><a href="#about"><span class="menu-ja is-long"><span class="nw">舞蝋-MyRoad-とは</span></span><span class="menu-en">ABOUT</span></a></li>
     <li style="--i:2"><a href="#members"><span class="menu-ja">三英傑と、<wbr>風音</span><span class="menu-en">MEMBERS</span></a></li>
     <li style="--i:3"><a href="#projects" data-page="projects"><span class="menu-ja">プロジェクト</span><span class="menu-en">PROJECTS</span></a></li>
     <li style="--i:4"><a href="#perform" data-page="perform"><span class="menu-ja">出演に<wbr>ついて</span><span class="menu-en">PERFORMANCE</span></a></li>
@@ -475,7 +481,7 @@ html.peek-open, html.peek-open body{ overflow:hidden; }
 <!-- ===== 1画面目：ずっと流れる演舞の動画 ===== -->
 <section class="hv" id="s-top" aria-labelledby="top-title">
   <div class="hv-media">
-    <video id="hv-video" autoplay muted loop playsinline preload="auto" poster="img/reel-poster.jpg" aria-label="舞蝋の演舞。大旗が大きく翻り、旗士と語りが舞う">
+    <video id="hv-video" autoplay muted loop playsinline preload="auto" poster="img/reel-poster.jpg" aria-label="舞蝋-MyRoad-の演舞。大旗が大きく翻り、旗士と語りが舞う">
       <source src="video/reel.mp4" type="video/mp4">
     </video>
     <button type="button" class="hv-toggle" id="hv-toggle" aria-pressed="false" aria-label="動画を一時停止"><svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.4" height="12"/><rect x="8.6" y="1" width="3.4" height="12"/></svg><svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 1 13 7 2.5 13z"/></svg></button>
@@ -494,7 +500,7 @@ html.peek-open, html.peek-open body{ overflow:hidden; }
 <!-- ===== 舞蝋とは：黒背景にモノクロ写真、紋と言葉 ===== -->
 <section class="about" id="s-about" aria-labelledby="about-title">
   <div class="about-in">
-    <div class="crest"><img src="img/crest.jpg" alt="舞蝋 MYROAD の紋と題字" loading="lazy"></div>
+    <div class="crest"><img src="img/crest.jpg" alt="舞蝋-MyRoad-の紋と題字" loading="lazy"></div>
     <div class="about-text">
       <h2 class="sec-title" id="about-title"><span class="nw">想いが、道をつくる<span class="kt">。</span></span></h2>
       <p>大旗、<wbr>和装、<wbr>語り、<wbr>オリジナル楽曲。<br>文化に<wbr>出会う<wbr>瞬間を<wbr>つくり、<wbr>人の<wbr>心に<wbr>一生残り続ける<wbr>存在を<wbr>目指しています。</p>
@@ -538,11 +544,11 @@ html.peek-open, html.peek-open body{ overflow:hidden; }
       <div class="card-body">
         <h3>風音<small>かざね</small></h3>
         <p class="role"><b>作曲</b></p>
-        <p class="key">舞蝋の<wbr>オリジナル楽曲を<wbr>制作</p>
+        <p class="key">舞蝋-MyRoad-の<wbr>オリジナル楽曲を<wbr>制作</p>
       </div>
     </li>
   </ul>
-  <p class="members-foot">旗士の<wbr>流離と<wbr>流転、<wbr>語りの<wbr>大化。<wbr>そして<wbr>舞蝋の<wbr>楽曲を<wbr>つくる<wbr>風音。</p>
+  <p class="members-foot">旗士の<wbr>流離と<wbr>流転、<wbr>語りの<wbr>大化。<wbr>そして<wbr>舞蝋-MyRoad-の<wbr>楽曲を<wbr>つくる<wbr>風音。</p>
 </section>
 
 <!-- ===== 今後のプロジェクト（別ページへ） ===== -->
@@ -647,7 +653,7 @@ html.peek-open, html.peek-open body{ overflow:hidden; }
     <img src="img/flag-sweep.jpg" alt="森の中で、色鮮やかな大旗が大きく翻る" loading="lazy">
     <div class="proj-text">
       <h2 class="sec-title">流浪四十七景</h2>
-      <p>名古屋から<wbr>発祥した<wbr>舞蝋が、<wbr>日本全国の<wbr>場所・<wbr>アーティストたちと<wbr>コラボしていく<wbr>プロジェクトです。</p>
+      <p>名古屋から<wbr>発祥した<wbr>舞蝋-MyRoad-が、<wbr>日本全国の<wbr>場所・<wbr>アーティストたちと<wbr>コラボしていく<wbr>プロジェクトです。</p>
       <a class="btn btn-red" href="#contact" data-purpose="コラボレーション">コラボを<wbr>相談する</a>
     </div>
   </article>
@@ -733,7 +739,7 @@ html.peek-open, html.peek-open body{ overflow:hidden; }
     </div>
     <div class="form-done" id="form-done" hidden tabindex="-1">
       <h3>送信しました</h3>
-      <p>ご依頼<wbr>ありがとう<wbr>ございます。<wbr>内容を<wbr>確認して、<wbr>舞蝋から<wbr>メールで<wbr>ご連絡します。</p>
+      <p>ご依頼<wbr>ありがとう<wbr>ございます。<wbr>内容を<wbr>確認して、<wbr>舞蝋-MyRoad-から<wbr>メールで<wbr>ご連絡します。</p>
       <p class="form-note">受付の<wbr>確認メールを <b id="done-mail"></b> に<wbr>お送りします。<wbr>数分たっても<wbr>届かない<wbr>場合は、<wbr>メールアドレスが<wbr>間違っているか、<wbr>迷惑メールの<wbr>フォルダに<wbr>入っている<wbr>可能性が<wbr>あります。<wbr>お手数ですが <span class="nowrap-mail">susabeeofficial0101@gmail.com</span> まで<wbr>ご連絡ください。</p>
     </div>
   </div>
@@ -743,11 +749,11 @@ html.peek-open, html.peek-open body{ overflow:hidden; }
 </main>
 
 <footer class="footer">
-  <img src="img/logo-wide.jpg" alt="舞蝋 My Road の題字" loading="lazy">
+  <img src="img/logo-wide.jpg" alt="舞蝋-MyRoad-の題字" loading="lazy">
   <nav class="footer-nav" aria-label="サイト内">
-    <a href="#about">舞蝋とは</a><a href="#members">メンバー</a><a href="#projects">プロジェクト</a><a href="#perform">出演に<wbr>ついて</a><a href="#contact">お問い合わせ</a>
+    <a href="#about"><span class="nw">舞蝋-MyRoad-とは</span></a><a href="#members">メンバー</a><a href="#projects">プロジェクト</a><a href="#perform">出演に<wbr>ついて</a><a href="#contact">お問い合わせ</a>
   </nav>
-  <small>© 2026 舞蝋 -MyRoad-</small>
+  <small>© 2026 舞蝋-MyRoad-</small>
 </footer>
 
 
@@ -778,7 +784,7 @@ html.peek-open, html.peek-open body{ overflow:hidden; }
   /* ページの切り替え：#perform と #contact は別ページとして表示。それ以外はトップ */
   const views = $$('[data-view]');
   const pageOf = (h) => (h === 'perform' || h === 'contact' || h === 'projects') ? h : 'top';
-  const titles = { top: document.title, perform: '出演について｜舞蝋 MyRoad', contact: 'お問い合わせ｜舞蝋 MyRoad', projects: 'プロジェクト｜舞蝋 MyRoad' };
+  const titles = { top: document.title, perform: '出演について｜舞蝋-MyRoad-', contact: 'お問い合わせ｜舞蝋-MyRoad-', projects: 'プロジェクト｜舞蝋-MyRoad-' };
   /* トップの中の場所（URLは変えずにスクロールだけする） */
   const ANCHOR = { top: 's-top', about: 's-about', members: 's-members' };
   let pendingAnchor = null;
