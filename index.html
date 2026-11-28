@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>舞蝋 -MyRoad- 公式サイト</title>
+<meta name="description" content="舞蝋（MyRoad）は、名古屋で生まれた和風フラッグパフォーマンス集団です。大旗・和装・語り・音楽で、文化に出会う瞬間をつくります。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="舞蝋 -MyRoad-">
+<meta property="og:title" content="舞蝋 -MyRoad- 公式サイト">
+<meta property="og:description" content="舞蝋（MyRoad）は、名古屋で生まれた和風フラッグパフォーマンス集団です。大旗・和装・語り・音楽で、文化に出会う瞬間をつくります。">
+<meta property="og:url" content="https://myroad-jp.github.io/">
+<meta property="og:image" content="https://myroad-jp.github.io/img/ogp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700;800&amp;family=Yuji+Syuku&amp;family=Zen+Kaku+Gothic+New:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: 1画面目はずっと流れる演舞の動画。次に札と紋の「舞蝋とは」。墨と漆喰を交互に、差し色は朱だけ */
+  color-scheme: dark;
+  --sumi:#121212; --sumi-2:#1d1d1d;
+  --shikkui:#e7e5e1; --paper:#f4f2ee; --ink:#141414;
+  --shu:#e2231a; --shu-d:#b5120c; --shu-l:#ff5b4c;
+  --g:#22a06b; --b:#3a6cf0; --r:#e2231a; --y:#f5c400;
+  --bg:var(--sumi); --fg:#f2f0ec; --muted:#c9c6c0; --line:rgba(242,240,236,.18); --card:var(--sumi-2); --acc-t:var(--shu-l);
+  --f-brush:"Yuji Syuku","Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-min:"Shippori Mincho B1","Hiragino Mincho ProN","Yu Mincho",serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --grain-l:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .12 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --vh:100vh;
+  --gut:clamp(16px,6vw,96px);
+}
+@supports (height:100svh){ :root{ --vh:100svh; } }
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ overflow-x:hidden; scroll-behavior:smooth; scroll-padding-top:64px; }
+@supports (overflow:clip){ html, body{ overflow-x:clip; } }
+body{
+  margin:0; background:var(--bg); color:var(--fg);
+  font-family:var(--f-min); font-weight:600; font-size:17px; line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+  word-break:keep-all; overflow-wrap:break-word; line-break:strict;
+}
+body::before{ content:""; position:fixed; inset:0; pointer-events:none; z-index:90; background-image:var(--grain); opacity:.05; }
+img{ display:block; max-width:100%; }
+a{ color:inherit; }
+button{ font:inherit; color:inherit; cursor:pointer; }
+:focus-visible{ outline:2px solid var(--shu); outline-offset:3px; }
+h1,h2,h3{ text-wrap:balance; font-weight:700; margin:0; }
+p{ margin:0; text-wrap:pretty; }
+.sec-title{ font-family:var(--f-brush); font-weight:400; font-size:clamp(38px,5.4vw,68px); line-height:1.15; }
+.num{ font-family:"Yuji Syuku",var(--f-brush); }
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:52px; padding:10px 24px;
+  border-radius:2px; font-family:var(--f-body); font-weight:700; font-size:16px; text-decoration:none; white-space:nowrap;
+}
+.btn-red{ background:var(--shu); color:#fff; }
+.btn-red:hover{ background:#f0332a; }
+.btn-line{ border:1px solid rgba(242,240,236,.7); background:rgba(18,18,18,.5); color:#f2f0ec; }
+.btn-line:hover{ border-color:#fff; }
+.btn svg{ width:14px; height:14px; fill:currentColor; }
+
+/* 漆喰の場面。上下は破った紙の端 */
+.is-light{
+  --fg:var(--ink); --muted:#474747; --line:rgba(20,20,20,.16); --card:var(--paper); --acc-t:var(--shu-d);
+  color-scheme:light; color:var(--fg); position:relative;
+  background:var(--grain-l), var(--shikkui); background-size:240px, auto;
+}
+.is-light::before, .is-light::after{ content:""; position:absolute; left:0; right:0; height:clamp(16px,2.4vw,30px); background:var(--sumi); z-index:3; pointer-events:none; }
+.is-light::before{ top:-1px; clip-path:polygon(0 0,100% 0,100% 55%,97.8% 71%,95.7% 38%,93.5% 83%,91.3% 47%,89.1% 66%,87% 29%,84.8% 77%,82.6% 52%,80.4% 88%,78.3% 41%,76.1% 63%,73.9% 24%,71.7% 70%,69.6% 49%,67.4% 85%,65.2% 33%,63% 61%,60.9% 44%,58.7% 79%,56.5% 27%,54.3% 68%,52.2% 51%,50% 90%,47.8% 36%,45.7% 73%,43.5% 46%,41.3% 64%,39.1% 22%,37% 81%,34.8% 55%,32.6% 39%,30.4% 75%,28.3% 30%,26.1% 67%,23.9% 48%,21.7% 86%,19.6% 35%,17.4% 60%,15.2% 26%,13% 72%,10.9% 50%,8.7% 82%,6.5% 37%,4.3% 65%,2.2% 43%,0 55%); }
+.is-light::after{ bottom:-1px; clip-path:polygon(0 55%,2.2% 31%,4.3% 74%,6.5% 45%,8.7% 20%,10.9% 62%,13% 37%,15.2% 84%,17.4% 50%,19.6% 28%,21.7% 69%,23.9% 42%,26.1% 89%,28.3% 34%,30.4% 58%,32.6% 23%,34.8% 76%,37% 47%,39.1% 65%,41.3% 30%,43.5% 80%,45.7% 53%,47.8% 39%,50% 71%,52.2% 25%,54.3% 61%,56.5% 44%,58.7% 87%,60.9% 33%,63% 66%,65.2% 49%,67.4% 21%,69.6% 78%,71.7% 40%,73.9% 59%,76.1% 27%,78.3% 73%,80.4% 46%,82.6% 85%,84.8% 36%,87% 63%,89.1% 29%,91.3% 70%,93.5% 52%,95.7% 81%,97.8% 43%,100% 55%,100% 100%,0 100%); }
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed; top:0; left:0; right:0; z-index:80; display:flex; align-items:center; gap:clamp(10px,2vw,26px);
+  padding:10px clamp(12px,3vw,36px); background:rgba(18,18,18,.9); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); color:#f2f0ec;
+  font-family:var(--f-body);
+}
+.nav-brand{ display:flex; align-items:center; gap:10px; text-decoration:none; margin-right:auto; }
+.nav-brand img{ width:38px; height:38px; border-radius:2px; }
+.nav-brand span{ font-family:var(--f-brush); font-size:22px; letter-spacing:.04em; white-space:nowrap; }
+.nav-links{ display:flex; gap:22px; list-style:none; margin:0; padding:0; }
+.nav-links a{ text-decoration:none; font-size:14px; font-weight:500; color:#d9d6d0; padding:8px 0; }
+.nav-links a:hover{ color:#fff; }
+.nav .btn{ min-height:42px; padding:6px 16px; font-size:14px; }
+.nav{ padding-right:0; }
+
+/* MENU（3本線）：右端にくっついた四角いつまみ。開くと漆喰色の CLOSE に */
+.menu-btn{
+  align-self:stretch; margin:-10px 0; width:64px; flex:none; padding:0; border:0; border-radius:0; cursor:pointer;
+  display:grid; place-content:center; justify-items:center; gap:8px;
+  background:#2b2b2b; color:#f2f0ec; font-family:var(--f-body); transition:background .25s, color .25s;
+}
+.menu-btn:hover{ background:#383838; }
+.menu-btn-lines{ position:relative; display:block; width:30px; height:14px; }
+.menu-btn-lines i{ position:absolute; left:0; right:0; height:2px; background:currentColor; transition:top .3s, transform .3s, opacity .2s; }
+.menu-btn-lines i:nth-child(1){ top:0; } .menu-btn-lines i:nth-child(2){ top:6px; } .menu-btn-lines i:nth-child(3){ top:12px; }
+.menu-btn-label{ font-size:11px; font-weight:700; letter-spacing:.14em; line-height:1; }
+.menu-btn[aria-expanded="true"]{ background:var(--shikkui); color:var(--ink); }
+.menu-btn[aria-expanded="true"] .menu-btn-lines i:nth-child(1){ top:6px; transform:rotate(24deg); }
+.menu-btn[aria-expanded="true"] .menu-btn-lines i:nth-child(2){ opacity:0; }
+.menu-btn[aria-expanded="true"] .menu-btn-lines i:nth-child(3){ top:6px; transform:rotate(-24deg); }
+
+/* 開いたメニュー：墨に札が薄く散る */
+.menu{
+  position:fixed; inset:0; z-index:70; display:grid; align-content:start; gap:clamp(24px,4vh,40px);
+  padding:calc(62px + clamp(24px,6vh,64px)) var(--gut) 36px;
+  background:var(--grain), var(--sumi); background-size:240px, auto;
+  overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain;
+  visibility:hidden; opacity:0; transition:opacity .28s, visibility 0s linear .28s;
+}
+.menu.is-open{ visibility:visible; opacity:1; transition:opacity .28s; }
+.menu:focus{ outline:none; }
+.menu-fuda{ opacity:.17; overflow:hidden; }
+.menu .fuda-paper{ --fs:46px; }
+.menu-list{ position:relative; list-style:none; margin:0; padding:0; display:grid; gap:clamp(4px,1.2vh,12px); }
+.menu-list li{ opacity:0; translate:-18px 0; transition:opacity .35s, translate .45s cubic-bezier(.2,.8,.25,1); }
+.menu.is-open .menu-list li{ opacity:1; translate:0 0; transition-delay:calc(var(--i) * 45ms + 60ms); }
+.menu-list a{ display:inline-grid; gap:4px; padding:6px 0; color:#f2f0ec; text-decoration:none; }
+.menu-ja{ font-family:var(--f-brush); font-size:clamp(38px,9.4vw,66px); line-height:1.1; }
+.menu-en{ font-family:var(--f-body); font-weight:700; font-size:12px; letter-spacing:.24em; color:#a9a59f; }
+.menu-list a:hover .menu-en{ color:var(--shu-l); }
+.menu-list a[aria-current="page"] .menu-ja::after{ content:""; display:inline-block; width:12px; height:12px; margin-left:16px; vertical-align:middle; background:var(--shu); rotate:45deg; }
+.menu-mail{ position:relative; font-family:var(--f-body); font-size:13px; color:#a9a59f; overflow-wrap:anywhere; }
+html.menu-open, html.menu-open body{ overflow:hidden; }
+
+/* ---------- 1画面目：動画 ---------- */
+.hv{ position:relative; background:#000; padding-top:58px; }
+.hv-media{ position:relative; width:min(100%, calc((var(--vh) - 58px) * 1280 / 576)); margin:0 auto; aspect-ratio:1280/576; overflow:hidden; background:#000; }
+.hv-media video{ display:block; width:100%; height:100%; object-fit:contain; }
+.hv-media::after{ content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(to top, rgba(0,0,0,.85) 0, rgba(0,0,0,.35) 34%, transparent 60%); }
+.hv-toggle{
+  position:absolute; right:clamp(10px,1.6vw,22px); bottom:clamp(10px,1.6vw,22px); z-index:3;
+  width:38px; height:38px; padding:0; display:grid; place-items:center; color:#fff;
+  background:rgba(0,0,0,.42); border:1px solid rgba(255,255,255,.45); border-radius:50%;
+  opacity:.75; transition:opacity .2s, background .2s;
+}
+.hv-toggle:hover, .hv-toggle:focus-visible{ opacity:1; background:rgba(0,0,0,.7); }
+.hv-toggle svg{ width:14px; height:14px; fill:currentColor; }
+.hv-toggle .i-play{ display:none; }
+.hv-toggle[aria-pressed="true"] .i-play{ display:block; margin-left:2px; }
+.hv-toggle[aria-pressed="true"] .i-pause{ display:none; }
+.hv-start{
+  position:absolute; left:50%; top:50%; translate:-50% -50%; z-index:3;
+  width:72px; height:72px; padding:0; display:none; place-items:center; color:#fff;
+  background:rgba(0,0,0,.55); border:2px solid rgba(255,255,255,.85); border-radius:50%;
+}
+.hv-start:hover, .hv-start:focus-visible{ background:var(--shu); border-color:var(--shu); }
+.hv-start svg{ width:24px; height:24px; fill:currentColor; margin-left:4px; }
+.hv.is-idle .hv-start{ display:grid; }
+.hv.is-idle .hv-toggle{ display:none; }
+.hv.is-idle video{ cursor:pointer; }
+.hv-copy{
+  position:absolute; left:var(--gut); right:var(--gut); bottom:clamp(24px,5vh,56px); z-index:2;
+  display:grid; gap:10px; justify-items:start;
+}
+.hv-copy{ min-width:0; grid-template-columns:minmax(0,1fr); }
+.hv-line{ max-width:100%; white-space:nowrap; font-family:var(--f-brush); font-size:min(76px, calc((100vw - 2 * var(--gut)) / 14.4)); line-height:1.15; text-shadow:0 4px 24px rgba(0,0,0,.6); }
+.hv-copy h1{ font-family:var(--f-min); font-weight:700; font-size:clamp(16px,1.6vw,20px); letter-spacing:.06em; text-shadow:0 2px 12px rgba(0,0,0,.8); }
+.hv-btns{ display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
+
+/* ---------- 舞蝋とは：札と紋 ---------- */
+.about{ position:relative; overflow:hidden; padding:clamp(72px,12vh,130px) var(--gut) clamp(56px,9vh,96px);
+  background:linear-gradient(to bottom, #000 0%, rgba(0,0,0,.62) 16%, rgba(0,0,0,.5) 55%, rgba(18,18,18,.78) 86%, #121212 100%), url(img/about-mono2.jpg) center 55% / cover no-repeat, #000;
+  display:grid; gap:clamp(36px,6vh,64px); }
+.fuda-field{ position:absolute; inset:0; pointer-events:none; }
+.fuda{ position:absolute; left:var(--fx); top:var(--fy); }
+.fuda-paper{
+  rotate:var(--fr); writing-mode:vertical-rl;
+  font-family:var(--f-brush); font-size:var(--fs,32px); line-height:1.15; letter-spacing:.06em; color:var(--ink);
+  background:var(--grain-l), var(--paper); background-size:240px, auto;
+  padding:15px 11px 38px; min-height:var(--h,auto);
+  outline:2px solid var(--ink); outline-offset:-7px; box-shadow:0 14px 28px rgba(0,0,0,.6); position:relative;
+}
+.fuda-paper .seal{
+  position:absolute; left:50%; bottom:10px; translate:-50% 0; writing-mode:horizontal-tb;
+  width:20px; height:20px; display:grid; place-items:center;
+  background:var(--shu); color:#fff; font-family:var(--f-min); font-size:11px; line-height:1;
+}
+.fuda.is-nobori .fuda-paper{ padding-top:30px; background:linear-gradient(var(--c),var(--c)) top/100% 18px no-repeat, var(--grain-l), var(--paper); }
+.fuda.is-nobori .fuda-paper::before{ content:""; position:absolute; top:-12px; left:-6px; right:-6px; height:5px; background:#2a2a2a; border-radius:2px; }
+.fuda.c-g{ --c:var(--g); } .fuda.c-b{ --c:var(--b); } .fuda.c-r{ --c:var(--r); } .fuda.c-y{ --c:var(--y); }
+.fuda.c-shu .fuda-paper{ background:var(--grain-l), var(--shu); color:#fff; outline-color:#fff; }
+.fuda.c-shu .seal{ background:var(--ink); }
+.about-in{ position:relative; z-index:2; display:grid; grid-template-columns:minmax(0,40em); gap:clamp(24px,4vh,40px); justify-content:center; justify-items:center; text-align:center; }
+.crest{ width:min(36vh,300px); aspect-ratio:1; rotate:-1.5deg; background:#eee9e3; box-shadow:0 30px 70px rgba(0,0,0,.75); }
+.crest img{ width:100%; height:100%; object-fit:cover; }
+.about-text{ width:100%; display:grid; gap:18px; justify-items:center; background:rgba(18,18,18,.82); padding:18px 20px; }
+/* 中央揃えの見出し：句点「。」の右側の空きを差し引いて、見た目の中心を合わせる */
+#about-title .kt{ margin-right:-.58em; }
+#about-title{ white-space:nowrap; font-size:min(clamp(38px,5.4vw,68px), 44px); }
+@supports (font-size:1cqi){
+  .about-text{ container-type:inline-size; }
+  #about-title{ font-size:min(68px, calc(100cqi / 10.3)); }
+}
+
+/* ---------- メンバー ---------- */
+.members{ padding:clamp(64px,10vh,110px) var(--gut); display:grid; gap:clamp(24px,4vh,40px); }
+.members-foot{ color:var(--muted); max-width:34em; font-size:17px; }
+/* 舞蝋とは → 三英傑：破った紙の端ではなく、墨から漆喰へのフェード */
+.members.is-light{ --fade:clamp(170px,26vh,300px); padding-top:calc(var(--fade) + 20px); padding-bottom:calc(var(--fade) + 8px); }
+.members.is-light::before, .members.is-light::after{ clip-path:none; height:var(--fade); }
+.members.is-light::before{ top:-1px; background:linear-gradient(to bottom, #121212 0%, rgba(18,18,18,.84) 18%, rgba(18,18,18,.56) 40%, rgba(18,18,18,.26) 66%, rgba(18,18,18,.08) 86%, rgba(18,18,18,0) 100%); }
+.members.is-light::after{ bottom:-1px; background:linear-gradient(to top, #121212 0%, rgba(18,18,18,.84) 18%, rgba(18,18,18,.56) 40%, rgba(18,18,18,.26) 66%, rgba(18,18,18,.08) 86%, rgba(18,18,18,0) 100%); }
+.vh{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.cards{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(12px,1.6vw,22px); list-style:none; margin:0; padding:0; }
+.card{ --c:var(--g); background:var(--card); border-top:4px solid var(--c); display:grid; grid-template-rows:auto 1fr; }
+.card.c-b{ --c:var(--b); } .card.c-r{ --c:var(--r); } .card.c-y{ --c:var(--y); }
+.card img{ width:100%; aspect-ratio:2/3; object-fit:cover; object-position:50% 20%; }
+.card-body{ padding:14px 14px 16px; display:grid; gap:6px; align-content:start; }
+.card h3{ font-family:var(--f-brush); font-weight:400; font-size:clamp(30px,3vw,40px); line-height:1.1; display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; }
+.card h3 small{ font-family:var(--f-min); font-weight:600; font-size:13px; letter-spacing:.2em; color:var(--muted); }
+.card .role{ font-family:var(--f-body); font-weight:700; font-size:13px; display:flex; flex-wrap:wrap; gap:4px 10px; align-items:center; }
+.card .role b{ background:var(--c); color:#fff; padding:1px 8px; }
+.card.c-g .role b{ background:#1e8a5c; }
+.card.c-y .role b{ background:#b98a00; }
+.card .key{ font-size:15px; line-height:1.7; }
+.poem-btn{ justify-self:start; margin-top:4px; padding:0; min-height:40px; background:none; border:0; cursor:pointer; font-family:var(--f-body); font-weight:700; font-size:13px; color:var(--acc-t); text-decoration:underline; text-underline-offset:4px; }
+
+/* 紹介文の「ふわっと」表示：まわりをぼかして、カードが浮き上がる。外を押すとすぐ消える */
+.peek{ position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:16px; border:0;
+  display:none; place-items:center; background:rgba(10,10,10,.5); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); opacity:0; transition:opacity .25s; }
+.peek[open]{ display:grid; }
+.peek.is-in{ opacity:1; }
+.peek::backdrop{ background:transparent; }
+.peek-card{ --c:var(--g); position:relative; width:min(88vw,420px); max-height:86vh; overflow:auto; overscroll-behavior:contain;
+  background:var(--paper); color:var(--ink); border-top:5px solid var(--c); box-shadow:0 30px 80px rgba(0,0,0,.55);
+  transform:scale(.9) translateY(14px); transition:transform .42s cubic-bezier(.2,.9,.25,1.12); }
+.peek.is-in .peek-card{ transform:none; }
+.peek-card:focus{ outline:none; }
+.peek-img{ display:block; width:100%; aspect-ratio:16/10; object-fit:cover; object-position:50% 18%; }
+.peek-body{ padding:16px 22px 24px; display:grid; gap:12px; }
+.peek-name{ font-family:var(--f-brush); font-size:34px; line-height:1.1; display:flex; align-items:baseline; gap:10px; }
+.peek-name small{ font-family:var(--f-min); font-weight:600; font-size:13px; letter-spacing:.2em; color:var(--muted); }
+.peek-poem p{ font-size:15px; line-height:2; }
+.peek-key{ font-family:var(--f-brush); font-size:22px; line-height:1.4; padding-left:12px; border-left:4px solid var(--c); }
+.peek-x{ position:absolute; top:10px; right:10px; width:40px; height:40px; display:grid; place-items:center; padding:0; border:0; border-radius:50%; background:rgba(0,0,0,.55); color:#fff; font-size:20px; line-height:1; cursor:pointer; }
+html.peek-open, html.peek-open body{ overflow:hidden; }
+@media (prefers-reduced-motion:reduce){ .peek-card{ transform:none; transition:none; } }
+
+/* ---------- 出演について ---------- */
+.perform{ padding:clamp(36px,6vh,64px) var(--gut) clamp(32px,5vh,56px); display:grid; gap:clamp(24px,4vh,36px); }
+.perform-grid{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:clamp(24px,5vw,72px); align-items:start; }
+.price{ display:grid; gap:4px; padding:20px 22px; background:var(--card); border-left:5px solid var(--shu); }
+.price-big{ font-family:var(--f-min); font-weight:800; font-size:clamp(24px,2.8vw,34px); line-height:1.45; }
+.price-sub{ color:var(--muted); font-variant-numeric:tabular-nums; }
+.perform-lede{ margin-top:16px; max-width:30em; }
+.sp-only{ display:none; }
+.program{ margin-top:16px; border:1px solid var(--line); background:var(--card); }
+.program summary{ cursor:pointer; padding:12px 16px; font-family:var(--f-body); font-weight:700; min-height:48px; display:flex; align-items:center; gap:8px; list-style:none; }
+.program summary::-webkit-details-marker{ display:none; }
+.program summary::before{ content:"▷"; color:var(--shu-l); transition:rotate .2s; }
+.program[open] summary::before{ rotate:90deg; }
+.program + .program{ margin-top:8px; }
+.program[open] summary{ border-bottom:1px solid var(--line); }
+.timeline{ list-style:none; margin:0; padding:14px 16px 14px 42px; display:grid; gap:12px; position:relative; }
+.timeline::before{ content:""; position:absolute; left:22px; top:20px; bottom:20px; width:2px; background:var(--shu); }
+.timeline li{ display:grid; grid-template-columns:5.6em minmax(0,1fr); gap:10px; position:relative; }
+.timeline li::before{ content:""; position:absolute; left:-25px; top:9px; width:10px; height:10px; background:var(--card); border:2px solid var(--shu); rotate:45deg; }
+.timeline time{ font-variant-numeric:tabular-nums; color:var(--shu-l); font-weight:700; font-size:15px; }
+.timeline b{ display:block; font-size:16px; }
+.timeline span{ color:var(--muted); font-size:15px; }
+.program-note{ padding:0 16px 16px; font-size:13px; color:var(--muted); }
+.dims{ margin:0; display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr); gap:10px; }
+.dims div{ background:var(--card); padding:12px 14px; border-top:3px solid var(--shu); }
+.dims dt{ font-family:var(--f-body); font-size:13px; color:var(--muted); }
+.dims dd{ margin:0; font-weight:800; font-size:clamp(18px,1.9vw,23px); font-variant-numeric:tabular-nums; line-height:1.4; }
+.dims dd small{ font-size:.62em; }
+.notes{ list-style:none; margin:16px 0 0; padding:0; display:grid; }
+.notes li{ display:grid; grid-template-columns:10.5em minmax(0,1fr); gap:12px; padding:12px 0; border-top:1px solid var(--line); font-size:16px; }
+.notes li b{ color:var(--acc-t); }
+
+/* ---------- お問い合わせ ---------- */
+.contact{ padding:clamp(64px,10vh,110px) var(--gut); display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:clamp(24px,5vw,72px); align-items:start; }
+.contact-text{ display:grid; gap:16px; }
+.contact-text p{ color:var(--muted); }
+.contact-mail{ font-family:var(--f-body); font-size:14px; color:var(--muted); }
+.contact-mail span{ display:inline-block; color:var(--fg); font-weight:700; user-select:all; overflow-wrap:anywhere; }
+.form-card{ --fg:#f2f0ec; --muted:#c9c6c0; color-scheme:dark; color:#f2f0ec; background:var(--sumi-2); border-top:4px solid var(--shu); padding:clamp(20px,3vw,32px); }
+.form-card form{ display:grid; gap:16px; }
+.form-card form[hidden]{ display:none; }
+.field{ display:grid; gap:6px; }
+.field label{ font-family:var(--f-body); font-weight:700; font-size:15px; display:flex; align-items:center; gap:8px; }
+.field label em{ font-style:normal; font-size:11px; font-weight:700; background:var(--shu); color:#fff; padding:1px 6px; border-radius:2px; }
+.field input, .field select, .field textarea{
+  font-family:var(--f-body); font-weight:500; font-size:16px; color:#f2f0ec; width:100%;
+  background:#262626; border:1px solid rgba(242,240,236,.32); border-radius:2px; padding:12px; min-height:48px;
+}
+.field textarea{ min-height:132px; resize:vertical; line-height:1.7; }
+.field select{ appearance:none; -webkit-appearance:none; padding-right:40px;
+  background:#262626 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%23f2f0ec' stroke-width='2'/></svg>") no-repeat right 14px center; }
+.field input::placeholder, .field textarea::placeholder{ color:#8d8a85; }
+.field input:focus, .field select:focus, .field textarea:focus{ outline:2px solid var(--shu); outline-offset:0; border-color:transparent; }
+.field [aria-invalid="true"]{ border-color:var(--shu-l); }
+.err{ font-family:var(--f-body); font-size:14px; color:var(--shu-l); }
+.err:empty{ display:none; }
+.form-send{ min-height:54px; border:0; border-radius:2px; background:var(--shu); color:#fff; font-family:var(--f-body); font-weight:700; font-size:17px; }
+.form-send:hover{ background:#f0332a; }
+.form-send[disabled]{ opacity:.6; cursor:wait; }
+.form-status{ font-family:var(--f-body); font-size:14px; }
+.form-status:empty{ display:none; }
+.form-done, .form-confirm{ display:grid; gap:14px; }
+.form-done[hidden], .form-confirm[hidden]{ display:none; }
+.form-done:focus, .form-confirm:focus{ outline:none; }
+.form-done h3, .form-confirm h3{ font-family:var(--f-brush); font-weight:400; font-size:30px; }
+.form-done b{ color:var(--shu-l); overflow-wrap:anywhere; }
+.form-note{ font-family:var(--f-body); font-size:13px; line-height:1.8; color:var(--muted); }
+.nowrap-mail{ overflow-wrap:anywhere; color:var(--fg); }
+/* 確認画面：項目と入力内容の一覧 */
+.confirm-list{ display:grid; grid-template-columns:8.5em minmax(0,1fr); margin:0; border-top:1px solid #3a3a3a; }
+.confirm-list dt, .confirm-list dd{ margin:0; padding:11px 0; border-bottom:1px solid #3a3a3a; }
+.confirm-list dt{ font-family:var(--f-body); font-weight:700; font-size:13px; color:var(--muted); padding-right:12px; }
+.confirm-list dd{ white-space:pre-wrap; overflow-wrap:anywhere; }
+.confirm-list dd.is-mail{ color:var(--shu-l); font-weight:700; }
+.confirm-actions{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.6fr); gap:10px; }
+.btn-edit, .btn-copy{ min-height:54px; padding:0 16px; background:transparent; color:var(--fg); border:1px solid #6a6a6a; border-radius:2px; font-family:var(--f-body); font-weight:700; font-size:16px; cursor:pointer; }
+.btn-edit:hover, .btn-copy:hover{ border-color:var(--fg); }
+.btn-copy{ justify-self:start; min-height:44px; font-size:14px; }
+
+/* ---------- 下の「出演のご依頼」（トップ） ---------- */
+.next{ padding:clamp(64px,10vh,110px) var(--gut) clamp(40px,6vh,64px); display:grid; gap:clamp(20px,3vh,32px); }
+.next-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(12px,1.6vw,22px); }
+.next-item{ position:relative; display:grid; align-content:end; justify-items:start; gap:6px; min-height:clamp(240px,30vw,360px); padding:clamp(18px,2.4vw,32px); color:#f2f0ec; text-decoration:none; overflow:hidden; background:#000; }
+.next-item img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(.42); transition:filter .3s; }
+.next-item:hover img{ filter:brightness(.55); }
+.next-item > span{ position:relative; }
+.next-k{ font-family:var(--f-brush); font-size:clamp(34px,3.8vw,50px); line-height:1.1; }
+.next-v{ font-weight:700; font-size:17px; }
+.next-s{ color:#d9d6d0; font-size:15px; }
+.next-item .btn{ margin-top:10px; }
+.nw{ white-space:nowrap; }
+
+/* ---------- 今後のプロジェクト ---------- */
+.proj{ padding-bottom:0; }
+.next-item.is-soon img{ filter:brightness(.32) grayscale(.35); }
+.soon{ font-family:var(--f-brush); font-size:clamp(22px,2.4vw,30px); letter-spacing:.06em; color:#d9d6d0; }
+.proj-page{ padding:clamp(40px,7vh,72px) var(--gut) clamp(64px,10vh,110px); display:grid; gap:clamp(40px,7vh,72px); }
+.proj-item{ display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:clamp(20px,4vw,56px); align-items:center; }
+.proj-item img{ width:100%; aspect-ratio:16/10; object-fit:cover; border:6px solid var(--paper); box-shadow:0 12px 26px rgba(0,0,0,.45); }
+.proj-item.is-soon img{ filter:brightness(.55) grayscale(.3); object-position:50% 30%; }
+.proj-text{ display:grid; gap:16px; justify-items:start; }
+.proj-text p{ max-width:28em; }
+
+/* ---------- ページの切り替え（出演について・お問い合わせ・プロジェクト） ---------- */
+.view[hidden]{ display:none !important; }
+.page-head{ position:relative; padding-top:58px; background:#000; }
+.page-head img{ width:100%; height:clamp(200px,36vh,380px); object-fit:cover; filter:brightness(.5); }
+.page-head h1{
+  position:absolute; left:var(--gut); right:var(--gut); bottom:clamp(30px,5vh,52px);
+  font-family:var(--f-brush); font-weight:400; font-size:clamp(44px,6vw,80px); line-height:1.1; text-shadow:0 4px 24px rgba(0,0,0,.6);
+}
+.page-head h1:focus{ outline:none; }
+.perform-cta{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 24px; padding:20px 22px; background:var(--card); border-top:4px solid var(--shu); }
+.perform-cta p{ font-weight:600; }
+.contact-back a{ font-family:var(--f-body); font-weight:700; font-size:15px; color:var(--acc-t); }
+.nav-links a[aria-current="page"]{ color:#fff; box-shadow:inset 0 -2px var(--shu); }
+
+
+/* ---------- footer ---------- */
+.footer{ padding:56px var(--gut) 36px; display:grid; justify-items:center; gap:16px; text-align:center; }
+.footer-nav{ display:flex; flex-wrap:wrap; justify-content:center; gap:0 22px; font-family:var(--f-body); font-size:14px; }
+.footer-nav a{ color:#d9d6d0; text-decoration:none; min-height:44px; display:inline-flex; align-items:center; }
+.footer-nav a:hover{ color:#fff; }
+.footer img{ width:min(560px,100%); box-shadow:0 20px 50px rgba(0,0,0,.5); }
+.footer small{ color:var(--muted); font-family:var(--f-body); font-size:12px; }
+
+/* ---------- 狭い画面 ---------- */
+@media (max-width:899px){
+  body{ font-size:16px; }
+  .nav-brand span, .nav-links{ display:none; }
+  .nav-brand img{ width:34px; height:34px; }
+  .fuda.m-hide{ display:none; }
+  .fuda-paper{ --fs:22px; padding:10px 8px 30px; }
+  .fuda.is-nobori .fuda-paper{ min-height:calc(var(--h,0px) * .62); }
+  .hv{ padding-top:54px; }
+  .hv-media{ width:100%; }
+  .hv-media::after{ display:none; }
+  .hv-copy{ position:static; padding:22px 16px 30px; gap:8px; }
+  .hv-line{ font-size:min(40px, calc((100vw - 32px) / 14.4)); }
+  .hv-copy h1{ font-size:15px; }
+  .hv-btns{ width:100%; }
+  .hv-btns .btn{ flex:1 1 140px; min-height:50px; padding:8px 12px; font-size:15px; }
+  .about{ padding-top:64px; }
+  .about-in{ grid-template-columns:1fr; justify-items:center; }
+  .about-text{ width:100%; }
+  #about-title{ font-size:calc((100vw - 2 * var(--gut) - 40px) / 10.3); }
+  .crest{ width:min(58vw,240px); }
+  .cards{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .card-body{ padding:10px 10px 12px; }
+  .card .key{ font-size:14px; }
+  .perform-grid, .contact{ grid-template-columns:1fr; }
+  .pc-only{ display:none; }
+  .confirm-list{ grid-template-columns:1fr; }
+  .confirm-list dt{ border-bottom:0; padding-bottom:0; }
+  .sp-only{ display:inline; }
+  .dims{ grid-template-columns:1fr; }
+  .dims div{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+  .notes li{ grid-template-columns:1fr; gap:2px; }
+  .next-grid{ grid-template-columns:1fr; }
+  .next-item{ min-height:230px; }
+  .page-head{ padding-top:54px; }
+  .page-head img{ height:200px; }
+  .perform-cta .btn{ width:100%; }
+  .proj-item{ grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .menu-list li{ translate:none; transition:opacity .2s; } }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="nav-brand" href="#top" aria-label="舞蝋-MyRoad- トップへ"><img src="img/crest.jpg" alt=""><span>舞蝋-MyRoad-</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">舞蝋とは</a></li>
+    <li><a href="#members">メンバー</a></li>
+    <li><a href="#projects">プロジェクト</a></li>
+    <li><a href="#perform">出演に<wbr>ついて</a></li>
+  </ul>
+  <a class="btn btn-red" href="#contact">お問い合わせ</a>
+  <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu">
+    <span class="menu-btn-lines" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="menu-btn-label">MENU</span>
+  </button>
+</header>
+
+<dialog class="peek" id="peek" aria-labelledby="peek-name">
+  <div class="peek-card" tabindex="-1" autofocus>
+    <button type="button" class="peek-x" aria-label="閉じる">×</button>
+    <img class="peek-img" src="" alt="">
+    <div class="peek-body">
+      <p class="peek-name" id="peek-name"></p>
+      <div class="peek-poem"></div>
+      <p class="peek-key"></p>
+    </div>
+  </div>
+</dialog>
+
+<nav class="menu" id="menu" aria-label="メニュー" tabindex="-1">
+  <div class="fuda-field menu-fuda" aria-hidden="true">
+    <div class="fuda is-nobori c-g" style="--fx:60%;--fy:4%;--fr:-10deg;--h:300px"><div class="fuda-paper">流離<span class="seal">舞</span></div></div>
+    <div class="fuda is-nobori c-b" style="--fx:83%;--fy:20%;--fr:8deg;--h:280px"><div class="fuda-paper">流転<span class="seal">舞</span></div></div>
+    <div class="fuda is-nobori c-r" style="--fx:55%;--fy:50%;--fr:6deg;--h:300px"><div class="fuda-paper">大化<span class="seal">舞</span></div></div>
+    <div class="fuda is-nobori c-y" style="--fx:80%;--fy:64%;--fr:-7deg;--h:260px"><div class="fuda-paper">風音<span class="seal">舞</span></div></div>
+    <div class="fuda c-shu" style="--fx:34%;--fy:86%;--fr:-14deg"><div class="fuda-paper">舞蝋<span class="seal">旗</span></div></div>
+  </div>
+  <ul class="menu-list">
+    <li style="--i:0"><a href="#top" data-page="top"><span class="menu-ja">トップ</span><span class="menu-en">TOP</span></a></li>
+    <li style="--i:1"><a href="#about"><span class="menu-ja">舞蝋とは</span><span class="menu-en">ABOUT</span></a></li>
+    <li style="--i:2"><a href="#members"><span class="menu-ja">三英傑と、<wbr>風音</span><span class="menu-en">MEMBERS</span></a></li>
+    <li style="--i:3"><a href="#projects" data-page="projects"><span class="menu-ja">プロジェクト</span><span class="menu-en">PROJECTS</span></a></li>
+    <li style="--i:4"><a href="#perform" data-page="perform"><span class="menu-ja">出演に<wbr>ついて</span><span class="menu-en">PERFORMANCE</span></a></li>
+    <li style="--i:5"><a href="#contact" data-page="contact"><span class="menu-ja">お問い合わせ</span><span class="menu-en">CONTACT</span></a></li>
+  </ul>
+  <p class="menu-mail">susabeeofficial0101@gmail.com</p>
+</nav>
+
+<main>
+<div class="view" data-view="top">
+
+<!-- ===== 1画面目：ずっと流れる演舞の動画 ===== -->
+<section class="hv" id="s-top" aria-labelledby="top-title">
+  <div class="hv-media">
+    <video id="hv-video" autoplay muted loop playsinline preload="auto" poster="img/reel-poster.jpg" aria-label="舞蝋の演舞。大旗が大きく翻り、旗士と語りが舞う">
+      <source src="video/reel.mp4" type="video/mp4">
+    </video>
+    <button type="button" class="hv-toggle" id="hv-toggle" aria-pressed="false" aria-label="動画を一時停止"><svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><rect x="2" y="1" width="3.4" height="12"/><rect x="8.6" y="1" width="3.4" height="12"/></svg><svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 1 13 7 2.5 13z"/></svg></button>
+    <button type="button" class="hv-start" id="hv-start" aria-label="動画を再生"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 1 13 7 2.5 13z"/></svg></button>
+  </div>
+  <div class="hv-copy">
+    <p class="hv-line"><span class="nw">日本の文化を、次の<span class="num">100</span>年へ。</span></p>
+    <h1 id="top-title">名古屋で<wbr>生まれた、<wbr>和風フラッグパフォーマンス集団</h1>
+    <div class="hv-btns">
+      <a class="btn btn-red" href="#contact">出演を<wbr>相談する</a>
+      <a class="btn btn-line" href="#perform">出演の<wbr>内容を<wbr>見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 舞蝋とは：黒背景にモノクロ写真、紋と言葉 ===== -->
+<section class="about" id="s-about" aria-labelledby="about-title">
+  <div class="about-in">
+    <div class="crest"><img src="img/crest.jpg" alt="舞蝋 MYROAD の紋と題字" loading="lazy"></div>
+    <div class="about-text">
+      <h2 class="sec-title" id="about-title"><span class="nw">想いが、道をつくる<span class="kt">。</span></span></h2>
+      <p>大旗、<wbr>和装、<wbr>語り、<wbr>オリジナル楽曲。<br>文化に<wbr>出会う<wbr>瞬間を<wbr>つくり、<wbr>人の<wbr>心に<wbr>一生残り続ける<wbr>存在を<wbr>目指しています。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== メンバー ===== -->
+<section class="members is-light" id="s-members" aria-labelledby="members-title">
+  <h2 class="vh" id="members-title">三英傑と、<wbr>風音</h2>
+  <ul class="cards">
+    <li class="card c-g">
+      <img src="img/p-sasurai.jpg" alt="緑の笠の旗士・流離の絵" loading="lazy">
+      <div class="card-body">
+        <h3>流離<small>さすらい</small></h3>
+        <p class="role"><b>旗士</b></p>
+        <p class="key">風を<wbr>纏い、<wbr>新たな<wbr>道を</p>
+        <button type="button" class="poem-btn">紹介文を<wbr>読む</button><div class="poem" hidden><p>風のように<wbr>自由に<wbr>舞い<br>想いを<wbr>乗せて、<wbr>大旗を<wbr>空へと<wbr>解き<wbr>放つ<br>大きく<wbr>広がる<wbr>旗の<wbr>動きで<br>過去から<wbr>未来へ、<wbr>人から<wbr>人へ<br>想いを<wbr>繋いでいく。<br>その<wbr>一振りが、<wbr>新しい<wbr>風を<wbr>起こし<br>まだ<wbr>見ぬ景色への<wbr>道を<wbr>切り拓く</p></div>
+      </div>
+    </li>
+    <li class="card c-b">
+      <img src="img/p-ruten.jpg" alt="青の衣の旗士・流転の絵" loading="lazy">
+      <div class="card-body">
+        <h3>流転<small>るてん</small></h3>
+        <p class="role"><b>旗士</b></p>
+        <p class="key">流れを<wbr>生み、<wbr>未来へと<wbr>導く</p>
+        <button type="button" class="poem-btn">紹介文を<wbr>読む</button><div class="poem" hidden><p>水のようにしな<wbr>やかに<wbr>流れ、<br>形を<wbr>変えながら、<wbr>想いを<wbr>繋いでいく<br>過去と<wbr>今、<wbr>今と<wbr>未来<br>人と<wbr>人、<wbr>地域と<wbr>世界<br>ひとつ<wbr>ひとつの<wbr>想いを<wbr>受け取り<br>流れの<wbr>先へと<wbr>運んでいく<br>その<wbr>先に<wbr>待つのは<br>まだ<wbr>見た<wbr>ことの<wbr>ない<wbr>新しい<wbr>景色</p></div>
+      </div>
+    </li>
+    <li class="card c-r">
+      <img src="img/p-taika.jpg" alt="赤い笠と衣の大化の絵" loading="lazy">
+      <div class="card-body">
+        <h3>大化<small>たいか</small></h3>
+        <p class="role"><b>MC・<wbr>語り</b></p>
+        <p class="key">声で<wbr>世界を<wbr>動かし、<wbr>想いを<wbr>届ける</p>
+        <button type="button" class="poem-btn">紹介文を<wbr>読む</button><div class="poem" hidden><p>言葉で<wbr>空間を<wbr>動かし<br>声で<wbr>観る<wbr>者の<wbr>心を<wbr>揺らす<br>炎のように<wbr>熱く、<wbr>力強く<br>旗に<wbr>込められた<wbr>想いを<wbr>受け取り<br>その<wbr>声に<wbr>乗せて、<wbr>より<wbr>遠くへ<wbr>届けていく<br>人の<wbr>心に<wbr>火を<wbr>灯し<br>想いを<wbr>次の<wbr>人へ<wbr>繋いでいく</p></div>
+      </div>
+    </li>
+    <li class="card c-y">
+      <img src="img/p-kazane.jpg" alt="笠と黒い面をつけ、金の羽織でピアノを弾く風音の絵" loading="lazy">
+      <div class="card-body">
+        <h3>風音<small>かざね</small></h3>
+        <p class="role"><b>作曲</b></p>
+        <p class="key">舞蝋の<wbr>オリジナル楽曲を<wbr>制作します。</p>
+      </div>
+    </li>
+  </ul>
+  <p class="members-foot">旗士の<wbr>流離と<wbr>流転、<wbr>語りの<wbr>大化。<wbr>そして<wbr>舞蝋の<wbr>楽曲を<wbr>つくる<wbr>風音。</p>
+</section>
+
+<!-- ===== 今後のプロジェクト（別ページへ） ===== -->
+<section class="next proj" aria-labelledby="proj-title">
+  <h2 class="sec-title" id="proj-title">道は、<wbr>続く。</h2>
+  <div class="next-grid">
+    <a class="next-item" href="#projects">
+      <img src="img/flag-sweep.jpg" alt="" loading="lazy" style="object-position:50% 40%">
+      <span class="next-k">流浪四十七景</span>
+      <span class="next-v">名古屋から<wbr>全国の<wbr>場所・<wbr>アーティストへ</span>
+      <span class="next-s">舞蝋が<wbr>日本全国の<wbr>場所・<wbr>アーティストたちと<wbr>コラボしていく<wbr>プロジェクト</span>
+      <span class="btn btn-line">詳しく<wbr>見る</span>
+    </a>
+    <a class="next-item is-soon" href="#projects">
+      <img src="img/trio.jpg" alt="" loading="lazy" style="object-position:50% 30%">
+      <span class="next-k">三英傑</span>
+      <span class="next-v soon">coming soon...</span>
+      <span class="btn btn-line">詳しく<wbr>見る</span>
+    </a>
+  </div>
+</section>
+
+<!-- ===== 出演のご依頼（それぞれのページへ） ===== -->
+<section class="next" aria-labelledby="next-title">
+  <h2 class="sec-title" id="next-title">出演の<wbr>ご依頼</h2>
+  <div class="next-grid">
+    <a class="next-item" href="#perform">
+      <img src="img/live-rain.jpg" alt="" loading="lazy" style="object-position:50% 35%">
+      <span class="next-k">出演に<wbr>ついて</span>
+      <span class="next-v"><span class="nw">MV、企業式典の</span><wbr><span class="nw">オープニングアクト・</span><wbr><span class="nw">レセプションなど</span></span>
+      <span class="next-s">ステージの<wbr>広さ、<wbr>進行の<wbr>例、<wbr>ご用意いただく<wbr>もの</span>
+      <span class="btn btn-line">出演の<wbr>内容を<wbr>見る</span>
+    </a>
+    <a class="next-item" href="#contact">
+      <img src="img/live-blue.jpg" alt="" loading="lazy" style="object-position:50% 12%">
+      <span class="next-k">お問い合わせ</span>
+      <span class="next-v">フォームから、<wbr>そのまま<wbr>送れます</span>
+      <span class="next-s">会場や<wbr>時期が<wbr>決まっていなくても<wbr>大丈夫です</span>
+      <span class="btn btn-red">出演を<wbr>相談する</span>
+    </a>
+  </div>
+</section>
+</div>
+
+<!-- ===== 出演について（別ページ） ===== -->
+<div class="view" id="perform" data-view="perform" hidden>
+<header class="page-head">
+  <img src="img/live-rain.jpg" alt="" style="object-position:50% 35%">
+  <h1 id="perform-title" tabindex="-1">出演に<wbr>ついて</h1>
+</header>
+<section class="perform" aria-labelledby="perform-title">
+  <div class="perform-grid">
+    <div>
+      <div class="price">
+        <p class="price-big"><span class="nw">MV、企業式典の</span><wbr><span class="nw">オープニングアクト・</span><wbr><span class="nw">レセプションなど</span></p>
+        <p class="price-sub">旗士2名＋MC1名</p>
+      </div>
+      <p class="perform-lede">料金は、<wbr>内容や<wbr>会場を<wbr>うかがってから<wbr>ご案内します。<wbr>進行・<wbr>時間は<wbr>柔軟に<wbr>対応できます。<wbr>必要な<wbr>ステージの<wbr>広さや<wbr>ご用意いただく<wbr>ものは、<span class="pc-only">右</span><span class="sp-only">下</span>の<wbr>内容を<wbr>目安にしてください。</p>
+      <details class="program">
+        <summary>15分の<wbr>場合</summary>
+        <ol class="timeline">
+          <li><time>00〜05分</time><div><b>登場・<wbr>自己紹介</b><span>旗を<wbr>振りながら<wbr>登場し、<wbr>3名を<wbr>紹介</span></div></li>
+          <li><time>05〜10分</time><div><b>大旗の<wbr>見どころ<wbr>紹介</b><span>語りと<wbr>演舞の、<wbr>見る<wbr>ポイントを<wbr>案内</span></div></li>
+          <li><time>10〜15分</time><div><b>オリジナル演目</b><span>旗士2名・<wbr>MCの<wbr>語り・<wbr>舞蝋の<wbr>楽曲</span></div></li>
+        </ol>
+        <p class="program-note">搬入・<wbr>リハーサル・<wbr>撤収は、<wbr>出演の<wbr>時間とは<wbr>別に<wbr>調整します。</p>
+      </details>
+      <details class="program">
+        <summary>60分の<wbr>場合</summary>
+        <ol class="timeline">
+          <li><time>00〜05分</time><div><b>旗を<wbr>振りながら<wbr>登場・<wbr>自己紹介</b><span>3名の<wbr>紹介・<wbr>短い<wbr>実演・<wbr>旗体験会を<wbr>予告</span></div></li>
+          <li><time>05〜35分</time><div><b>旗体験会</b><span>実際に<wbr>旗を<wbr>持って、<wbr>動きを<wbr>体験する</span></div></li>
+          <li><time>35〜40分</time><div><b>ショー・<wbr>転換</b><span>オリジナル楽曲に<wbr>よる<wbr>実演・<wbr>演舞エリアを<wbr>準備</span></div></li>
+          <li><time>40〜50分</time><div><b>大旗の<wbr>見どころ<wbr>紹介</b><span>語りと<wbr>演舞の、<wbr>見る<wbr>ポイントを<wbr>案内</span></div></li>
+          <li><time>50〜55分</time><div><b>オリジナル演目</b><span>旗士2名・<wbr>MCの<wbr>語り・<wbr>舞蝋の<wbr>楽曲</span></div></li>
+          <li><time>55〜60分</time><div><b>終了案内</b><span>最後の<wbr>締めを<wbr>MCより<wbr>ご案内</span></div></li>
+        </ol>
+        <p class="program-note">搬入・<wbr>リハーサル・<wbr>撤収は、<wbr>出演の<wbr>時間とは<wbr>別に<wbr>調整します。<wbr>旗体験会の<wbr>受付方法・<wbr>定員は、<wbr>会場の<wbr>条件と<wbr>誘導の<wbr>体制を<wbr>確認して<wbr>決めます。</p>
+      </details>
+    </div>
+    <div>
+      <dl class="dims">
+        <div><dt>ステージ</dt><dd>幅12m×奥行8m<small>以上</small></dd></div>
+        <div><dt>高さ</dt><dd>7m<small>以上</small></dd></div>
+        <div><dt>お客様との<wbr>距離</dt><dd>3m<small>以上</small></dd></div>
+      </dl>
+      <ul class="notes">
+        <li><b>ご用意いただく<wbr>もの</b><span>音響・<wbr>マイク、<wbr>道具の<wbr>搬入出経路、<wbr>待機場所／控室</span></li>
+        <li><b>旗体験会</b><span>その<wbr>場で<wbr>募集し、<wbr>2名ずつ<wbr>体験します。<wbr>誘導を<wbr>お願いする<wbr>場合が<wbr>あります。</span></li>
+        <li><b>安全と<wbr>天候</b><span>安全が<wbr>確保できない<wbr>場合や、<wbr>雨・<wbr>風に<wbr>よっては<wbr>中止に<wbr>なることがあります。</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="perform-cta">
+    <p>条件が<wbr>合うか<wbr>分からない<wbr>場合も、<wbr>まずは<wbr>ご相談ください。</p>
+    <a class="btn btn-red" href="#contact">出演を<wbr>相談する</a>
+  </div>
+</section>
+</div>
+
+<!-- ===== 今後のプロジェクト（別ページ） ===== -->
+<div class="view" id="projects" data-view="projects" hidden>
+<header class="page-head">
+  <img src="img/flag-sweep.jpg" alt="" style="object-position:50% 40%">
+  <h1 id="projects-title" tabindex="-1">道は、<wbr>続く。</h1>
+</header>
+<section class="proj-page" aria-labelledby="projects-title">
+  <article class="proj-item">
+    <img src="img/flag-sweep.jpg" alt="森の中で、色鮮やかな大旗が大きく翻る" loading="lazy">
+    <div class="proj-text">
+      <h2 class="sec-title">流浪四十七景</h2>
+      <p>名古屋から<wbr>発祥した<wbr>舞蝋が、<wbr>日本全国の<wbr>場所・<wbr>アーティストたちと<wbr>コラボしていく<wbr>プロジェクトです。</p>
+      <a class="btn btn-red" href="#contact" data-purpose="コラボレーション">コラボを<wbr>相談する</a>
+    </div>
+  </article>
+  <article class="proj-item is-soon">
+    <img src="img/trio.jpg" alt="緑・赤・青の笠をかぶった三英傑が並ぶ" loading="lazy">
+    <div class="proj-text">
+      <h2 class="sec-title">三英傑</h2>
+      <p class="soon">coming soon...</p>
+    </div>
+  </article>
+</section>
+</div>
+
+<!-- ===== お問い合わせ（別ページ） ===== -->
+<div class="view" id="contact" data-view="contact" hidden>
+<header class="page-head">
+  <img src="img/live-blue.jpg" alt="" style="object-position:50% 12%">
+  <h1 id="contact-title" tabindex="-1">お問い合わせ</h1>
+</header>
+<section class="contact is-light" aria-labelledby="contact-title">
+  <div class="contact-text">
+    <p>出演の<wbr>ご依頼、<wbr>コラボレーション、<wbr>取材などの<wbr>ご相談は、<wbr>こちらの<wbr>フォームから<wbr>お送りください。<wbr>内容を<wbr>確認して、<wbr>舞蝋から<wbr>メールで<wbr>ご連絡します。<wbr>日程や<wbr>場所が<wbr>決まっていなくても<wbr>大丈夫です。</p>
+    <p class="contact-mail">メールでも<wbr>受け付けています<br><span>susabeeofficial0101@gmail.com</span></p>
+    <p class="contact-back"><a href="#perform">出演の<wbr>条件を<wbr>見る</a></p>
+  </div>
+  <div class="form-card">
+    <form id="ask-form" novalidate>
+      <div class="field">
+        <label for="f-kind">ご用件 <em>必須</em></label>
+        <select id="f-kind" name="kind" required aria-describedby="e-kind">
+          <option value="">選んでください</option>
+          <option>出演のご依頼（イベント・催事）</option>
+          <option>企業式典・レセプション</option>
+          <option>MV・映像への出演</option>
+          <option>コラボレーション</option>
+          <option>取材・メディア掲載</option>
+          <option>その他</option>
+        </select>
+        <p class="err" id="e-kind"></p>
+      </div>
+      <div class="field">
+        <label for="f-name">お名前 <em>必須</em></label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+        <p class="err" id="e-name"></p>
+      </div>
+      <div class="field">
+        <label for="f-org">会社・<wbr>団体名 <em>必須</em></label>
+        <input id="f-org" name="org" type="text" autocomplete="organization" required aria-describedby="e-org" placeholder="個人の方は「個人」とご記入ください">
+        <p class="err" id="e-org"></p>
+      </div>
+      <div class="field">
+        <label for="f-mail">メールアドレス <em>必須</em></label>
+        <input id="f-mail" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="e-mail">
+        <p class="err" id="e-mail"></p>
+      </div>
+      <div class="field">
+        <label for="f-when">日程・<wbr>場所<wbr>（決まっていれば）</label>
+        <input id="f-when" name="when" type="text" placeholder="例：2027年4月ごろ　名古屋市内の商業施設（屋外）">
+      </div>
+      <div class="field">
+        <label for="f-stage">ステージの<wbr>広さ<wbr>（<wbr>分かれば）</label>
+        <input id="f-stage" name="stage" type="text" placeholder="例：幅10m×奥行8m・屋外">
+      </div>
+      <div class="field">
+        <label for="f-body">ご依頼内容 <em>必須</em></label>
+        <textarea id="f-body" name="body" rows="5" required aria-describedby="e-body" placeholder="例：イベントの内容、ご希望の演目、観覧の人数など"></textarea>
+        <p class="err" id="e-body"></p>
+      </div>
+      <button type="submit" class="form-send">入力内容を<wbr>確認する</button>
+      <p class="form-note">送信すると、<wbr>ご入力の<wbr>メールアドレスに<wbr>受付の<wbr>確認メールが<wbr>自動で<wbr>届きます。</p>
+      <p class="form-status" id="form-status" role="status"></p>
+    </form>
+    <div class="form-confirm" id="form-confirm" hidden tabindex="-1">
+      <h3>入力内容の<wbr>確認</h3>
+      <p class="form-note">この<wbr>内容で<wbr>送信します。<wbr>受付の<wbr>確認メールは、<wbr>下の<wbr>メールアドレスに<wbr>届きます。<wbr>お間違いが<wbr>ないか<wbr>ご確認ください。</p>
+      <dl class="confirm-list" id="confirm-list"></dl>
+      <div class="confirm-actions">
+        <button type="button" class="btn-edit" id="btn-edit">編集する</button>
+        <button type="button" class="form-send" id="btn-send">この<wbr>内容で<wbr>送信する</button>
+      </div>
+      <p class="form-status" id="send-status" role="status"></p>
+      <button type="button" class="btn-copy" id="btn-copy" hidden>入力内容を<wbr>コピーする</button>
+    </div>
+    <div class="form-done" id="form-done" hidden tabindex="-1">
+      <h3>送信しました</h3>
+      <p>ご依頼<wbr>ありがとう<wbr>ございます。<wbr>内容を<wbr>確認して、<wbr>舞蝋から<wbr>メールで<wbr>ご連絡します。</p>
+      <p class="form-note">受付の<wbr>確認メールを <b id="done-mail"></b> に<wbr>お送りします。<wbr>数分たっても<wbr>届かない<wbr>場合は、<wbr>メールアドレスが<wbr>間違っているか、<wbr>迷惑メールの<wbr>フォルダに<wbr>入っている<wbr>可能性が<wbr>あります。<wbr>お手数ですが <span class="nowrap-mail">susabeeofficial0101@gmail.com</span> まで<wbr>ご連絡ください。</p>
+    </div>
+  </div>
+</section>
+</div>
+
+</main>
+
+<footer class="footer">
+  <img src="img/logo-wide.jpg" alt="舞蝋 My Road の題字" loading="lazy">
+  <nav class="footer-nav" aria-label="サイト内">
+    <a href="#about">舞蝋とは</a><a href="#members">メンバー</a><a href="#projects">プロジェクト</a><a href="#perform">出演に<wbr>ついて</a><a href="#contact">お問い合わせ</a>
+  </nav>
+  <small>© 2026 舞蝋 -MyRoad-</small>
+</footer>
+
+
+<script>
+(() => {
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1画面目の動画：音なしでずっと流す。右下に小さな止める／流すボタン。
+     「視差効果を減らす」の人には自動で流さず、中央の大きな ▶ で流す。
+     端末が自動再生を止めたとき（低電力モードなど）も、中央の ▶ を出す。 */
+  const hv = $('#hv-video'), hvBtn = $('#hv-toggle'), hvStart = $('#hv-start'), hvWrap = $('.hv');
+  let userPaused = false, started = false, current = null;
+  hv.muted = true; hv.defaultMuted = true;
+  const paintHv = () => { const paused = hv.paused; hvBtn.setAttribute('aria-label', paused ? '動画を再生' : '動画を一時停止'); hvBtn.setAttribute('aria-pressed', String(paused)); };
+  const setIdle = (on) => hvWrap.classList.toggle('is-idle', on);
+  const playHv = () => { const p = hv.play(); if (p && p.catch) p.catch(() => { if (hv.paused && !started) setIdle(true); }); };
+  hv.addEventListener('playing', () => { started = true; setIdle(false); });
+  hv.addEventListener('play', paintHv); hv.addEventListener('pause', paintHv);
+  if (reduce) { hv.removeAttribute('autoplay'); hv.pause(); userPaused = true; setIdle(true); }
+  const startHv = () => { userPaused = false; playHv(); };
+  hvStart.addEventListener('click', startHv);
+  hv.addEventListener('click', () => { if (!started) startHv(); });
+  hvBtn.addEventListener('click', () => { if (hv.paused) startHv(); else { userPaused = true; hv.pause(); } });
+  paintHv();
+
+  /* ページの切り替え：#perform と #contact は別ページとして表示。それ以外はトップ */
+  const views = $$('[data-view]');
+  const pageOf = (h) => (h === 'perform' || h === 'contact' || h === 'projects') ? h : 'top';
+  const titles = { top: document.title, perform: '出演について｜舞蝋 MyRoad', contact: 'お問い合わせ｜舞蝋 MyRoad', projects: 'プロジェクト｜舞蝋 MyRoad' };
+  /* トップの中の場所（URLは変えずにスクロールだけする） */
+  const ANCHOR = { top: 's-top', about: 's-about', members: 's-members' };
+  let pendingAnchor = null;
+  const goAnchor = (id, smooth) => {
+    const t = document.getElementById(ANCHOR[id]);
+    const go = () => { if (id === 'top' || !t) window.scrollTo(0, 0); else t.scrollIntoView(); };
+    if (smooth) go(); else jump(go);
+  };
+  const jump = (fn) => { const r = document.documentElement, b = r.style.scrollBehavior; r.style.scrollBehavior = 'auto'; fn(); r.style.scrollBehavior = b; };
+  const route = (moved) => {
+    const h = decodeURIComponent(location.hash.slice(1));
+    const page = pageOf(h), changed = page !== current;
+    if (changed) {
+      views.forEach((v) => { v.hidden = v.dataset.view !== page; });
+      current = page;
+      document.title = titles[page];
+      $$('.nav-links a').forEach((a) => {
+        if (pageOf(a.getAttribute('href').slice(1)) === page && page !== 'top') a.setAttribute('aria-current', 'page');
+        else a.removeAttribute('aria-current');
+      });
+      $$('.menu [data-page]').forEach((a) => {
+        if (a.dataset.page === page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+      });
+      if (page === 'top') { if (!userPaused) playHv(); } else hv.pause();
+    }
+    if (page !== 'top') {
+      jump(() => window.scrollTo(0, 0));
+      if (moved) $('#' + page + '-title').focus({ preventScroll: true });
+    } else if (changed) {
+      /* トップは、どのURLで開いても動画の画面から始める。ほかのページから「舞蝋とは」などを押したときだけ、その場所へ */
+      if (pendingAnchor) goAnchor(pendingAnchor, false); else jump(() => window.scrollTo(0, 0));
+      pendingAnchor = null;
+    }
+  };
+  /* 紹介文：カードを「ふわっと」浮かせて見せる。カードの外を押すと、すぐ消える */
+  const peek = $('#peek'), peekCard = $('.peek-card', peek);
+  const closePeek = () => { peek.classList.remove('is-in'); if (peek.open) peek.close(); };
+  $$('.poem-btn').forEach((btn) => btn.addEventListener('click', () => {
+    const card = btn.closest('.card');
+    peekCard.style.setProperty('--c', getComputedStyle(card).getPropertyValue('--c').trim());
+    $('.peek-img', peek).src = $('img', card).getAttribute('src');
+    $('#peek-name').innerHTML = $('h3', card).innerHTML;
+    $('.peek-poem', peek).innerHTML = $('.poem', card).innerHTML;
+    $('.peek-key', peek).textContent = $('.key', card).textContent;
+    peekCard.scrollTop = 0;
+    peek.showModal();
+    document.documentElement.classList.add('peek-open');
+    requestAnimationFrame(() => requestAnimationFrame(() => peek.classList.add('is-in')));
+  }));
+  peek.addEventListener('click', (e) => { if (!e.target.closest('.peek-card') || e.target.closest('.peek-x')) closePeek(); });
+  peek.addEventListener('close', () => { peek.classList.remove('is-in'); document.documentElement.classList.remove('peek-open'); });
+
+  /* MENU：開くと札の散る一覧。リンクを押す・Esc・CLOSE で閉じる */
+  const menuBtn = $('#menu-btn'), menu = $('#menu'), menuLabel = $('.menu-btn-label', menuBtn);
+  const isOpen = () => menuBtn.getAttribute('aria-expanded') === 'true';
+  const setMenu = (open, backFocus) => {
+    menu.classList.toggle('is-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuLabel.textContent = open ? 'CLOSE' : 'MENU';
+    document.documentElement.classList.toggle('menu-open', open);
+    $$('main, .footer').forEach((el) => { el.inert = open; });
+    if (open) { menu.scrollTop = 0; menu.focus({ preventScroll: true }); }
+    else if (backFocus) menuBtn.focus({ preventScroll: true });
+  };
+  menuBtn.addEventListener('click', () => setMenu(!isOpen(), true));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) setMenu(false, true); });
+
+  window.addEventListener('hashchange', () => route(true));
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    if (isOpen()) setMenu(false, false);
+    if (a.dataset.purpose) { const k = document.getElementById('f-kind'); if (k) k.value = a.dataset.purpose; }
+    const id = a.getAttribute('href').slice(1);
+    if (ANCHOR[id]) {
+      e.preventDefault();
+      if (current === 'top') goAnchor(id, true);
+      else { pendingAnchor = id; location.hash = ''; }
+      return;
+    }
+    if (a.getAttribute('href') === location.hash && pageOf(id) !== 'top') { e.preventDefault(); route(true); }
+  });
+  route(false);
+
+
+  /* お問い合わせフォーム：入力 → 確認画面（編集する／この内容で送信する）→ Googleフォームへ送信 → 送信しました
+     公開するときに、Googleフォームの送信先（…/formResponse）と、各欄の entry 番号を入れる。
+     受付の確認メール（送った人あて）と舞蝋への通知は、Googleフォーム側のスクリプトが送る。 */
+  const GFORM = {
+    action: 'https://docs.google.com/forms/d/e/1FAIpQLSd-_aMtkWoeLjZa8AVEd2KdXBDIv_dKN-9fwHlWE6HS9pNUMQ/formResponse',
+    entry: { kind: 'entry.1459761666', name: 'entry.1915841653', org: 'entry.718174746', email: 'entry.1472126989', when: 'entry.1759006075', stage: 'entry.1561739057', body: 'entry.1577386297' }
+  };
+  const MAIL_TO = 'susabeeofficial0101@gmail.com';
+  const LABELS = { kind: 'ご用件', name: 'お名前', org: '会社・団体名', email: 'メールアドレス', when: '日程・場所', stage: 'ステージの広さ', body: 'ご依頼内容' };
+  const form = $('#ask-form'), fStatus = $('#form-status');
+  const need = [
+    ['f-kind', 'e-kind', (v) => v ? '' : 'ご用件を選んでください。'],
+    ['f-name', 'e-name', (v) => v ? '' : 'お名前を入力してください。'],
+    ['f-org', 'e-org', (v) => v ? '' : '会社・団体名を入力してください。個人の方は「個人」とご記入ください。'],
+    ['f-mail', 'e-mail', (v) => !v ? 'メールアドレスを入力してください。' : (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : 'メールアドレスの形が正しくありません。例：name@example.com')],
+    ['f-body', 'e-body', (v) => v ? '' : 'ご依頼内容を入力してください。']
+  ];
+  const check = () => {
+    let first = null;
+    need.forEach(([id, eid, rule]) => {
+      const el = document.getElementById(id), msg = rule(el.value.trim());
+      document.getElementById(eid).textContent = msg;
+      el.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (msg && !first) first = el;
+    });
+    return first;
+  };
+  need.forEach(([id]) => document.getElementById(id).addEventListener(id === 'f-kind' ? 'change' : 'blur', (e) => { if (e.target.getAttribute('aria-invalid') === 'true') check(); }));
+  const val = (n) => (form.elements[n].value || '').trim();
+  const asText = () => Object.keys(LABELS).map((k) => LABELS[k] + '：' + (val(k) || '—')).join('\n');
+  const confirmBox = $('#form-confirm'), list = $('#confirm-list'), sendStatus = $('#send-status');
+  const btnSend = $('#btn-send'), btnCopy = $('#btn-copy'), doneBox = $('#form-done');
+  const showBox = (el) => {
+    el.hidden = false; el.focus({ preventScroll: true });
+    $('.form-card').scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+  };
+  /* 1. 入力内容を確認する */
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    fStatus.textContent = '';
+    const bad = check();
+    if (bad) { bad.focus(); fStatus.textContent = '入力していない項目があります。赤い文字の項目を直してください。'; return; }
+    list.textContent = '';
+    Object.keys(LABELS).forEach((k) => {
+      const dt = document.createElement('dt'), dd = document.createElement('dd');
+      dt.textContent = LABELS[k]; dd.textContent = val(k) || '—';
+      if (k === 'email') dd.className = 'is-mail';
+      list.append(dt, dd);
+    });
+    sendStatus.textContent = ''; btnCopy.hidden = true; btnCopy.textContent = '入力内容をコピーする';
+    form.hidden = true;
+    showBox(confirmBox);
+  });
+  /* 2. 編集する */
+  $('#btn-edit').addEventListener('click', () => {
+    confirmBox.hidden = true; form.hidden = false;
+    $('.form-card').scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+    $('#f-kind').focus({ preventScroll: true });
+  });
+  /* 3. この内容で送信する（Googleフォームへ） */
+  const fail = (head) => {
+    sendStatus.textContent = head + 'お手数ですが、入力内容をコピーして ' + MAIL_TO + ' へメールでお送りください。';
+    btnCopy.hidden = false;
+  };
+  btnSend.addEventListener('click', async () => {
+    const ready = GFORM.action && Object.values(GFORM.entry).every(Boolean);
+    if (!ready) { fail('ただいまフォームからの送信を準備しています。'); return; }
+    btnSend.disabled = true; btnSend.textContent = '送信しています…'; sendStatus.textContent = '';
+    try {
+      const data = new URLSearchParams();
+      Object.keys(GFORM.entry).forEach((k) => data.append(GFORM.entry[k], val(k)));
+      await fetch(GFORM.action, { method: 'POST', mode: 'no-cors', body: data });
+      confirmBox.hidden = true;
+      $('#done-mail').textContent = val('email');
+      showBox(doneBox);
+    } catch (err) {
+      fail('送信できませんでした。通信の状態を確かめて、もう一度押してください。続く場合は、');
+    } finally {
+      btnSend.disabled = false; btnSend.textContent = 'この内容で送信する';
+    }
+  });
+  btnCopy.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(asText()); btnCopy.textContent = 'コピーしました'; }
+    catch (err) { btnCopy.textContent = 'コピーできませんでした'; }
+  });
+})();
+</script>
+</body>
+</html>
